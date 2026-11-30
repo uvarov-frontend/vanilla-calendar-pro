@@ -14,6 +14,13 @@ describe('disableDatesGaps on initial load (multiple-ranged)', () => {
     cy.get('[data-vc-date-selected]').should('have.length', 1).and('have.attr', 'data-vc-date', '2022-01-12');
   });
 
+  it('deselecting the only date empties the selection and lifts the gap limits', () => {
+    cy.visit('/pages/disable-dates-gaps/');
+    cy.get('[data-vc-date="2022-01-12"]').click();
+    cy.get('[data-vc-date-selected]').should('have.length', 0);
+    cy.get('[data-vc-date="2022-01-29"]').should('not.have.attr', 'data-vc-date-disabled');
+  });
+
   it('selecting a date within the still-open range works normally', () => {
     cy.visit('/pages/disable-dates-gaps/');
     cy.get('[data-vc-date="2022-01-14"]').click();

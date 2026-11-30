@@ -68,11 +68,14 @@ const handleSelectDateRange = (self: Calendar, dateEl: HTMLElement | null, recal
         return parseDates([`${startDate as string}:${endDate as string}`]).filter((date) => !disabled.has(date));
       };
 
-      const selectedDates = notSameDate
-        ? self.enableEdgeDatesOnly
-          ? [startDate, endDate]
-          : getActualDates()
-        : [self.context.selectedDates[0], self.context.selectedDates[0]];
+      // A deselected start date leaves nothing to restore, but the range limits below still apply.
+      const selectedDates = !startDate
+        ? []
+        : notSameDate
+          ? self.enableEdgeDatesOnly
+            ? [startDate, endDate]
+            : getActualDates()
+          : [self.context.selectedDates[0], self.context.selectedDates[0]];
       setContext(self, 'selectedDates', selectedDates);
 
       if (self.disableDatesGaps) {
