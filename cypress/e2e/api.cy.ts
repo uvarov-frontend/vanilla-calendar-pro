@@ -226,6 +226,14 @@ describe('Date selection boundaries', () => {
     selected([]);
   });
 
+  it('empties a multiple-ranged selection when its only date is deselected', () => {
+    const onClickDate = cy.stub().as('click');
+    mount({ selectionDatesMode: 'multiple-ranged', onClickDate: (self) => onClickDate([...self.context.selectedDates]) });
+    day('2024-06-20').click().click();
+    selected([]);
+    cy.get('@click').its('lastCall.args.0').should('deep.equal', []);
+  });
+
   it('can keep the visible month when an outside date is selected', () => {
     mount({ enableMonthChangeOnDayClick: false });
     cy.get('[data-vc-date="2024-05-31"] [data-vc-date-btn]').click();
