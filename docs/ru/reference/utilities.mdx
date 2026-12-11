@@ -28,8 +28,9 @@ import { getDate } from 'vanilla-calendar-pro/utils';
 getDate('2024-12-12'); // возвращает: Tue Dec 24 2024 00:00:00 GMT
 ```
 
-4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — принимает на вход дату в строковом формате типа `FormatDateString ('YYYY-MM-DD')` и день начала недели, а точнее его `id` с типом `number` от 0 до 6. Возвращает объект `{ year: yearNumber, week: weekNumber }` для даты, указанной в аргументах.
+4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — принимает на вход дату в строковом формате типа `FormatDateString ('YYYY-MM-DD')` и день начала недели, а точнее его `id` с типом `number` от 0 до 6. Возвращает объект `{ year: yearNumber, week: weekNumber }` для даты, указанной в аргументах. Недели, начинающиеся с понедельника, считаются по ISO 8601 (первая неделя содержит первый четверг года); при любом другом первом дне первой считается неделя, в которой есть 1 января, как в США.
 ```ts
 import { getWeekNumber } from 'vanilla-calendar-pro/utils';
 getWeekNumber('2024-12-12', 1); // возвращает: {year: 2024, week: 50}
+getWeekNumber('2026-01-01', 0); // возвращает: {year: 2026, week: 1}
 ```
