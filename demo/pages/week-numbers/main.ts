@@ -22,8 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     enableWeekNumbers: true,
   };
 
-  // firstWeekday other than Monday (ISO 8601 has no official rule here) - checks the library's
-  // generalized week numbering stays self-consistent (sequential, no gaps/duplicates)
+  // Sunday-start weeks follow the US convention: week 1 is the week that contains January 1
   const configSundayStart: Options = {
     extensions: [weeks],
     selectedMonth: 5,

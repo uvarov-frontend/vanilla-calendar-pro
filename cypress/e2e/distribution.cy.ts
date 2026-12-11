@@ -54,6 +54,8 @@ describe('Classic script distribution without a module loader', () => {
       expect(utils.getDateString(utils.getDate('2024-02-29'))).to.equal('2024-02-29');
       expect(utils.parseDates(['2024-02-28:2024-03-01'])).to.deep.equal(['2024-02-28', '2024-02-29', '2024-03-01']);
       expect(utils.getWeekNumber('2021-01-01', 1)).to.deep.equal({ year: 2020, week: 53 });
+      expect(utils.getWeekNumber('2026-01-01', 0)).to.deep.equal({ year: 2026, week: 1 });
+      expect(utils.getWeekNumber('2025-12-27', 0)).to.deep.equal({ year: 2025, week: 52 });
     });
   });
 

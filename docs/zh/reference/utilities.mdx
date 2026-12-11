@@ -28,8 +28,9 @@ import { getDate } from 'vanilla-calendar-pro/utils';
 getDate('2024-12-12'); // 返回: Tue Dec 24 2024 00:00:00 GMT
 ```
 
-4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — 接受字符串格式 `FormatDateString ('YYYY-MM-DD')` 的日期和周起始日，特别是其 `id` 类型为 `number` 从 0 到 6。返回参数中指定日期的对象 `{ year: yearNumber, week: weekNumber }`。
+4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — 接受字符串格式 `FormatDateString ('YYYY-MM-DD')` 的日期和周起始日，特别是其 `id` 类型为 `number` 从 0 到 6。返回参数中指定日期的对象 `{ year: yearNumber, week: weekNumber }`。从周一开始的周遵循 ISO 8601（第 1 周包含当年第一个星期四）；从其他日子开始的周则与美国一样，把包含 1 月 1 日的那一周算作第 1 周。
 ```ts
 import { getWeekNumber } from 'vanilla-calendar-pro/utils';
 getWeekNumber('2024-12-12', 1); // 返回: {year: 2024, week: 50}
+getWeekNumber('2026-01-01', 0); // 返回: {year: 2026, week: 1}
 ```

@@ -28,8 +28,9 @@ import { getDate } from 'vanilla-calendar-pro/utils';
 getDate('2024-12-12'); // return: Tue Dec 24 2024 00:00:00 GMT
 ```
 
-4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — 文字列形式 `FormatDateString ('YYYY-MM-DD')` の日付と、週の開始曜日（0〜6 の `number` 型の `id`）を受け取ります。引数で指定した日付について、オブジェクト `{ year: yearNumber, week: weekNumber }` を返します。
+4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — 文字列形式 `FormatDateString ('YYYY-MM-DD')` の日付と、週の開始曜日（0〜6 の `number` 型の `id`）を受け取ります。引数で指定した日付について、オブジェクト `{ year: yearNumber, week: weekNumber }` を返します。月曜始まりの週は ISO 8601 に従い（第 1 週はその年の最初の木曜日を含む週）、それ以外の曜日始まりの週は米国と同じく 1 月 1 日を含む週を第 1 週とします。
 ```ts
 import { getWeekNumber } from 'vanilla-calendar-pro/utils';
 getWeekNumber('2024-12-12', 1); // return: {year: 2024, week: 50}
+getWeekNumber('2026-01-01', 0); // return: {year: 2026, week: 1}
 ```

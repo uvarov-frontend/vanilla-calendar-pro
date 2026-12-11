@@ -28,8 +28,9 @@ import { getDate } from 'vanilla-calendar-pro/utils';
 getDate('2024-12-12'); // return: Tue Dec 24 2024 00:00:00 GMT
 ```
 
-4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — `FormatDateString ('YYYY-MM-DD')` 형식의 문자열 날짜와 주 시작 요일(0~6의 `number` 타입 `id`)을 받습니다. 인자로 전달한 날짜에 대해 `{ year: yearNumber, week: weekNumber }` 객체를 반환합니다.
+4. **`getWeekNumber(date: FormatDateString, weekStartDay: WeekDayID)`** — `FormatDateString ('YYYY-MM-DD')` 형식의 문자열 날짜와 주 시작 요일(0~6의 `number` 타입 `id`)을 받습니다. 인자로 전달한 날짜에 대해 `{ year: yearNumber, week: weekNumber }` 객체를 반환합니다. 월요일에 시작하는 주는 ISO 8601을 따르며(1주차는 그해 첫 목요일을 포함), 다른 요일에 시작하는 주는 미국처럼 1월 1일이 포함된 주를 1주차로 셉니다.
 ```ts
 import { getWeekNumber } from 'vanilla-calendar-pro/utils';
 getWeekNumber('2024-12-12', 1); // return: {year: 2024, week: 50}
+getWeekNumber('2026-01-01', 0); // return: {year: 2026, week: 1}
 ```

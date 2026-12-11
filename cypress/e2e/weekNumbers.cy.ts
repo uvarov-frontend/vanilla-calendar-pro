@@ -23,9 +23,9 @@ describe('Week numbers', () => {
     cy.get('#calendar-2025').find('[data-vc-week-number="1"]').should('have.attr', 'data-vc-week-year', '2026');
   });
 
-  it('firstWeekday=0 (Sunday-start weeks) still numbers rows sequentially with no gaps or duplicates', () => {
+  it('firstWeekday=0 counts weeks from the one that contains January 1', () => {
     cy.visit('/pages/week-numbers/');
-    getRowWeekNumbers('#calendar-sunday-start').should('deep.equal', [22, 23, 24, 25, 26]);
+    getRowWeekNumbers('#calendar-sunday-start').should('deep.equal', [23, 24, 25, 26, 27]);
   });
 
   it('lines every number up with the row it counts', () => {
